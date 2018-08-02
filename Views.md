@@ -34,14 +34,14 @@ Let's get started rendering a basic view.  By default, all views will be housed 
 
 The following example will render the `fruit/watermelon.php` view.
 
-```
-<?php Hybrid\View\render( 'fruit', 'watermelon' ) ?>
+```php
+Hybrid\View\render( 'fruit', 'watermelon' )
 ```
 
 Pretty simple, right?  Let's say that you wanted to search for multiple slugs and to render the first view template that was found.
 
-```
-<?php Hybrid\View\render( 'fruit', [ 'watermelon', 'sweet' ] ) ?>
+```php
+Hybrid\View\render( 'fruit', [ 'watermelon', 'sweet' ] )
 ```
 
 That would actually look for the `fruit/watermelon.php` template first.  If not found, it'd look for the `fruit/sweet.php` template.
@@ -63,8 +63,8 @@ Remember that `$data` parameter above?  If you're accustomed to `get_template_pa
 
 Building off our first example, let's pass some custom data to our `fruit/watermelon.php` template.
 
-```
-<?php Hybrid\View\render( 'fruit', 'watermelon', [ 'type' => 'jubilee' ] ) ?>
+```php
+Hybrid\View\render( 'fruit', 'watermelon', [ 'type' => 'jubilee' ] )
 ```
 
 That will make the `$type` variable available within your template.  Here's what your `fruit/watermelon.php` file might look like:
@@ -97,18 +97,18 @@ There are three filter hooks available within the `View` class for altering thin
 
 The `hybrid/view/{$name}/slugs` hook allows you to filter the array of slugs:
 
-```
+```php
 apply_filters( "hybrid/view/{$name}/slugs", $slugs, $view );
 ```
 
 The `hybrid/view/{$name}/data` hook allows you to filter the `Collection` of data:
 
-```
+```php
 apply_filters( "hybrid/view/{$name}/data", $data, $view );
 ```
 
 The `hybrid/view/{$name}/hierarchy` hook allows you to alter the hierarchy of PHP files to search for just before the search begins.
 
-```
+```php
 apply_filters( "hybrid/view/{$name}/hierarchy", $templates, $slugs );
 ```
