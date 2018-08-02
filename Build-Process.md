@@ -8,7 +8,7 @@ The following is a list of commands you can run from the command line:
 
 ```bash
 # Builds the entire theme ready for packaging for output.
-#npm run build
+npm run build
 
 # Processes all of your assets for a development environment.
 npm run dev
