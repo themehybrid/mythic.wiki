@@ -22,9 +22,6 @@ npm run watch
 # Watches for changes to files and syncs with the browser using BrowserSync.
 npm run hot
 
-# Processes all of your assets for a production environment.
-npm run build
-
 # Lint JavaScript and/or SCSS files.
 npm run lint
 npm run lint:php
