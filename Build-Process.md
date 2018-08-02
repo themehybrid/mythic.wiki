@@ -7,8 +7,14 @@ You may configure the build process to your liking by editing `webpack.mix.js`.
 The following is a list of commands you can run from the command line:
 
 ```bash
+# Builds the entire theme ready for packaging for output.
+#npm run build
+
 # Processes all of your assets for a development environment.
 npm run dev
+
+# Processes all of your assets for a production environment.
+npm run prod
 
 # Watches for changes to any files and rebuilds for a development environment.
 npm run watch
@@ -21,6 +27,7 @@ npm run build
 
 # Lint JavaScript and/or SCSS files.
 npm run lint
+npm run lint:php
 npm run lint:styles
 npm run lint:scripts
 
