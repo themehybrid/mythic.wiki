@@ -1,4 +1,4 @@
-_Have you ever used the singleton pattern for a class?  Or a global variable?  Then, a while later that you find out that singletons and globals are "bad"? To make matters worse, it's rare that anyone actually shares a solution to this problem with you._
+Have you ever used the singleton pattern for a class?  Or a global variable?  Then, a while later that you find out that singletons and globals are "bad"? To make matters worse, it's rare that anyone actually shares a solution to this problem with you.
 
 Once you first start dipping your toe into object-oriented programming (OOP), you quickly run into a major problem with how WordPress theme/plugin system loads things up.  And, if you ever use core WP hooks, it introduces a new layer of issues.  Singletons are usually the go-to answer for that.
 
