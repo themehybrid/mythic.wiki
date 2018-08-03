@@ -1,8 +1,8 @@
-Have you ever used the singleton pattern for a class?  Or a global variable?
+_Have you ever used the singleton pattern for a class?  Or a global variable?  Then, a while later that you find out that singletons and globals are "bad"? To make matters worse, it's rare that anyone actually shares a solution to this problem with you._
 
-Once you first start dipping your toe into object-oriented programming (OOP), you quickly run into a major problem with how WordPress theme/plugin system loads things up.  And, if you ever use core WP hooks, it introduces a new layer of issues.
+Once you first start dipping your toe into object-oriented programming (OOP), you quickly run into a major problem with how WordPress theme/plugin system loads things up.  And, if you ever use core WP hooks, it introduces a new layer of issues.  Singletons are usually the go-to answer for that.
 
-Hybrid Core's container fixes a lot of that.
+Hybrid Core addresses these issues by offering a single, unified container for handling setting up your theme.
 
 The container is a pretty powerful tool that allows you to add bindings that you can access later.  This tutorial is going to be a rundown on how you use it.
 
@@ -14,15 +14,29 @@ When you first open up your `/app/bootstrap-app.php` file, you're introduced to 
 $mythic = new \Hybrid\Core\Application();
 ```
 
-The `Application` class is a sub-class of `Hybrid\Container\Container`.
+The `Application` class is a sub-class of `Hybrid\Container\Container`.  It's your initial access point to the container and how you will work with it.
 
-## Bindings 
+All the above code does is create a new instance of the `Application` class and assigns it to the `$mythic` variable.
 
-Bindings allow you to bind objects or even arbitrary data to the container.
+## Bindings
+
+Bindings allow you to bind objects or even arbitrary data to the container.  
+
+The container's `bind()` method is the primary method for adding bindings.  `instance()` and `singleton()` are wrappers for this method.
+
+The basic method looks like this:
+
+```
+public function bind( $abstract, $concrete = null, $shared = false )
+```
+
+* `$abstract` is the abstract class/interface name (or an arbitrary key) to access the binding.
+* `$concrete` is the implementation of the abstract.  This can be a class name, an instance of `Closure`, an object, or any arbitrary data.
+* `$shared` is a boolean to decide if there should only be one shared instance of this binding.
 
 ### Basic binding
 
-You can add a basic binding by passing a class or interface name with a `Closure` for that implements the class:
+You can add a basic binding by passing a class/interface name with a `Closure` that implements the class:
 
 ```php
 $mythic->bind( 'Mythic\Example', function() {
@@ -31,7 +45,21 @@ $mythic->bind( 'Mythic\Example', function() {
 } );
 ```
 
-### Binding instances 
+Or, make that even simpler (the container can automatically resolve class names):
+
+```php
+$mythic->bind( 'Mythic\Example', 'Mythic\Example' );
+```
+
+Or, even simpler than that (since `$abstract` and `$concrete` are the same):
+
+```php 
+$mythic->bind( 'Mythic\Example' );
+```
+
+The point is to show you the different ways of using the `bind()` method.
+
+### Binding instances
 
 Instances are shared objects. Whenever you add it to the container, you'll always get back the same instance when retrieving it later.
 
@@ -66,10 +94,7 @@ $mythic->singleton( 'mythic/mix', function() {
 Let's say you want to bind a long class name link `Mythic\Tools\Jump\Around` to the container.
 
 ```php
-$mythic->bind( 'Mythic\Tools\Jump\Around', function() {
-
-	return new Mythic\Tools\Jump\Around();
-} );
+$mythic->bind( 'Mythic\Tools\Jump\Around' );
 ```
 
 If you want to access that from the container, you'll need to know the `Mythic\Tools\Jump\Around` name and reference it every time.  That's no good.  You can create an alias for that.
@@ -95,7 +120,36 @@ $mix = Hybrid\App::get( 'mythic/mix' );
 $mix = Hybrid\app( 'mythic/mix' );
 ```
 
-## Automatic Dependency Injection 
+### Unhooking stuff 
+
+_Now that you have the basics of adding bindings and retrieving them, how does this work with hooks?_
+
+Let's say you have a class that adds some actions or filters:
+
+```php
+namespace Mythic;
+
+class PostSupport extends \Hybrid\Contracts\Bootable {
+
+	public function boot() {
+		add_action( 'init', [ $this, 'postTypeSupport' ] );
+	}
+}
+```
+
+Then, you add that class to the container:
+
+```php
+$mythic->instance( 'Mythic\PostSupport', new \Mythic\PostSupport() )->boot();
+```
+
+How do you remove that `postTypeSupport()` action from the `init` action hook?  Many people use globals or singletons to solve this problem.  We don't need to do that.  We can simply tap into the container and get the instance that we need and remove the action.
+
+```php
+remove_action( 'init', [ \Hybrid\App::get( 'Mythic\PostSupport' ), 'postTypeSupport' ] );
+```
+
+## Automatic Dependency Injection
 
 The container can automatically resolve dependencies.  
 
@@ -140,17 +194,17 @@ When you get into using interfaces, it gets even better.  Let's use an example w
 ```php
 namespace Mythic;
 
-class ExampleA extends ContractA {
+class ExampleA implements ContractA {
 
 	__construct( ExampleB $b ) {}
 }
 
-class ExampleB extends ContractB {
+class ExampleB implements ContractB {
 
 	__construct( ExampleC $c ) {}
 }
 
-class ExampleC extends ContractC {}
+class ExampleC implements ContractC {}
 ```
 
 Here's how that might look in your code:
@@ -163,9 +217,17 @@ $mythic->bind( ContractA::class, ExampleA::class );
 
 Then, in the future, you can just switch out the concrete implementation without breaking the contract/interface.  And, you can do it in one place in your application's code.
 
-## Service Providers 
+Here's an example of replacing the concrete implementation of the `ContractC` interface with a different class:
 
-Mythic intentionally doesn't use service providers.  This is because I didn't want to complicate the theme building process with another concept that might not be familiar to theme authors.  And, it's not something you need for the average theme.
+```php
+$mythic->bind( ContractC::class, ExampleX::class );
+```
+
+Any code in your application will use the new `ExampleX` class instead of the old `ExampleC` class.
+
+## Service Providers
+
+Mythic intentionally doesn't have a service provider by default.  This is because I didn't want to complicate the theme building process with another concept that might not be familiar to theme authors.  And, it's not something you need for the average theme.
 
 However, when you get into more complex theme development, you'll likely want to use service providers to handle working with the container.
 
@@ -193,12 +255,12 @@ use Hybrid\Tools\ServiceProvider;
 class CustomizeProvider extends ServiceProvider {
 
 	public function register() {
-		
+
 		$this->app->singleton( 'mythic/customize', Customize::class );
 	}
 
 	public function boot() {
-		
+
 		$this->app->resolve( 'mythic/customize' )->boot();
 	}
 }
