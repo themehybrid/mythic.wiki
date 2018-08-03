@@ -53,7 +53,7 @@ $mythic->bind( 'Mythic\Example', 'Mythic\Example' );
 
 Or, even simpler than that (since `$abstract` and `$concrete` are the same):
 
-```php 
+```php
 $mythic->bind( 'Mythic\Example' );
 ```
 
@@ -91,7 +91,7 @@ $mythic->singleton( 'mythic/mix', function() {
 
 ### Binding aliases
 
-Let's say you want to bind a long class name link `Mythic\Tools\Jump\Around` to the container.
+Let's say you want to bind a long class name like `Mythic\Tools\Jump\Around` to the container.
 
 ```php
 $mythic->bind( 'Mythic\Tools\Jump\Around' );
@@ -120,7 +120,7 @@ $mix = Hybrid\App::get( 'mythic/mix' );
 $mix = Hybrid\app( 'mythic/mix' );
 ```
 
-### Unhooking stuff 
+### Unhooking stuff
 
 _Now that you have the basics of adding bindings and retrieving them, how does this work with hooks?_
 
@@ -129,7 +129,7 @@ Let's say you have a class that adds some actions or filters:
 ```php
 namespace Mythic;
 
-class PostSupport extends \Hybrid\Contracts\Bootable {
+class PostSupport implements \Hybrid\Contracts\Bootable {
 
 	public function boot() {
 		add_action( 'init', [ $this, 'postTypeSupport' ] );
@@ -184,7 +184,7 @@ $a = new ExampleA( $b );
 With just a few classes, that's not so bad.  However, with a large dependency tree, it gets messy quickly.  The container will automatically take care of that for you.
 
 ```php
-$mythic->bind( 'Mythic\ExampleA', 'Mythic\ExampleA' );
+$mythic->bind( 'Mythic\ExampleA' );
 ```
 
 ### Dependency injection with contracts
@@ -194,36 +194,31 @@ When you get into using interfaces, it gets even better.  Let's use an example w
 ```php
 namespace Mythic;
 
-class ExampleA implements ContractA {
+class FruitCollection implements FruitCollectionInterface {
 
-	__construct( ExampleB $b ) {}
+	__construct( FruitInterface $favorite_fruit ) {}
 }
 
-class ExampleB implements ContractB {
-
-	__construct( ExampleC $c ) {}
-}
-
-class ExampleC implements ContractC {}
+class Watermelon implements FruitInterface {}
 ```
 
 Here's how that might look in your code:
 
 ```php
-$mythic->bind( ContractC::class, ExampleC::class );
-$mythic->bind( ContractB::class, ExampleB::class );
-$mythic->bind( ContractA::class, ExampleA::class );
+$mythic->bind( FruitCollectionInterface::class, FruitCollection::class );
+
+$mythic->bind( FruitInterface::class, Watermelon::class );
 ```
 
 Then, in the future, you can just switch out the concrete implementation without breaking the contract/interface.  And, you can do it in one place in your application's code.
 
-Here's an example of replacing the concrete implementation of the `ContractC` interface with a different class:
+Here's an example of replacing the concrete implementation of `FruitInterface` with a different class:
 
 ```php
-$mythic->bind( ContractC::class, ExampleX::class );
+$mythic->bind( FruitInterface::class, Apple::class );
 ```
 
-Any code in your application will use the new `ExampleX` class instead of the old `ExampleC` class.
+Any code in your application will use the new `Apple` class instead of the old `Watermelon` class.
 
 ## Service Providers
 
