@@ -52,3 +52,9 @@ npm install
 ```bash
 yarn install
 ```
+
+## Delete .git
+
+At this point, you'll want to delete the `.git` folder in the theme that you just cloned.  That's going to point back to the Mythic repository, and you don't want that unless you're actually contributing back to the Mythic theme project.
+
+You'll want to set up your own Git repository for version control.  This is now your theme project to build with as you wish.
