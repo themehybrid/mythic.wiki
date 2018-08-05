@@ -4,7 +4,7 @@ Conflicts should be relatively rare.  However, the most common conflict will be 
 
 ## WooCommerce template path
 
-Custom theme templates are expected to be in the `woocommerce` folder.  If you want those in your `resources/views` folder, you'll need to filter the `woocommerce_template_path` filter hook.  This is quite easy to do:
+Custom theme templates are expected to be in the `woocommerce` folder.  If you want those in your `resources/views` folder, you'll need to filter the `woocommerce_template_path` filter hook.  This is quite easy to do when used in conjunction with the `Hybrid\Template\path()` function.
 
 ```php
 add_filter( 'woocommerce_template_path', function( $path ) {
