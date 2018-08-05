@@ -291,7 +291,7 @@ namespace Mythic\Utility\Template;
 
 class PostProxy {
 
-	public function accessor() {
+	protected static function accessor() {
 
 		return 'Mythic\Utility\Template\Post';
 	}
