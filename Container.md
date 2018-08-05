@@ -268,3 +268,44 @@ The only things you really need to know about service provider classes are:
 * `$this->app` refers back to the instance of the application.
 * `register()` allows you to add any bindings.
 * `boot()` lets you run any code you need when the app is booted (this is not needed if you don't need to boot anything).
+
+## Static proxies
+
+On occasion, you might want to create an easy-to-use static class reference to an object you have stored in the container.  This static proxy class would simply be a wrapper for the class/object you have registered and allow you to call its methods statically.
+
+Let's create an example class:
+
+```php
+namespace Mythic\Utility\Template;
+
+class Post {
+
+	public function title() {}
+}
+```
+
+Then, you need to create a proxy class:
+
+```php
+namespace Mythic\Utility\Template;
+
+class PostProxy {
+
+	public function accessor() {
+
+		return 'Mythic\Utility\Template\Post';
+	}
+}
+```
+
+Then, in your bootstrapping code, you bind this to the container and add an alias for your static proxy class:
+
+```php
+$mythic->bind( 'Mythic\Utility\Template\Post' );
+
+$mythic->proxy( 'Mythic\Utility\Template\PostProxy', 'Mythic\Post' );
+```
+
+Then, you'd be able to access the class `title()` method using `Mythic\Post::title()`.
+
+The sharpest readers may have even picked up on the similarity with the `Hybrid\App` class.  It uses the same method.  It's an alias of `Hybrid\Proxies\App` and allows you to access the application instance statically.
