@@ -32,4 +32,7 @@ npm run lint:scripts
 npm run i18n
 npm run i18n:textdomain
 npm run i18n:pot
+
+# Rename the theme, slugs, namespace and more.
+npm run rename
 ```

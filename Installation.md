@@ -55,3 +55,19 @@ npm install
 ```bash
 yarn install
 ```
+
+## Renaming the theme
+
+At this point, the theme is installed and ready to go.  You'll likely want to rename the theme to something that suits your project.  You can do this manually or use the included `rename` command, which will walk you through a series of questions and set up everything for you.
+
+**NPM command:**
+
+```bash
+npm run rename
+```
+
+**Yarn command:**
+
+```bash
+yarn rename
+```
