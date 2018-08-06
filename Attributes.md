@@ -31,7 +31,7 @@ render( $slug, $context = '', $attr = [] );
 
 A good example that shows all the parameters might be a sidebar wrapper.  Here's what that might look like.
 
-```phtml
+```php+html
 <aside <?php Hybrid\Attr\render( 'sidebar', 'primary', [ 'id' => 'sidebar-primary' ] ) ?>>
 
 	<?php dynamic_sidebar( 'primary' ) ?>
@@ -72,7 +72,7 @@ The attributes system works perfectly alongside the existing core WP attribute a
 
 For example, the following will handle the `body_class()` function and the accompanying `body_class` hook so that it doesn't break plugins.
 
-```phtml
+```php+html
 <body <?php Hybrid\Attr\render( 'body' ) ?>>
 ```
 
