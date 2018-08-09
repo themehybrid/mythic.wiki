@@ -20,28 +20,28 @@ $view = new Hybrid\View\View( $name, $slugs = [], \Hybrid\Tools\Collection $data
 
 There are three functions that you may want to use:
 
-* `render()` - Renders a view template output to the page.
+* `display()` - Renders a view template output to the page.
 * `fetch()` - Returns the view template output as a string.
 * `view()` - Returns a new view object (see `View` class above).
 
 All three of these functions accept the same parameters as the `View` class.  The only difference is that you can pass an array as the `$data` parameter instead of an instance of a `Collection` class.  
 
-Unless doing something extremely custom and more complex than outputting a template, you'll only ever need the `render()` function.  That's the use case that we'll cover here.
+Unless doing something extremely custom and more complex than outputting a template, you'll only ever need the `display()` function.  That's the use case that we'll cover here.
 
 ## Rendering views
 
-Let's get started rendering a basic view.  By default, all views will be housed in your theme's `/resources/views` directory.
+Let's get started displaying a basic view.  By default, all views will be housed in your theme's `/resources/views` directory.
 
-The following example will render the `fruit/watermelon.php` view.
+The following example will display the `fruit/watermelon.php` view.
 
 ```php
-Hybrid\View\render( 'fruit', 'watermelon' )
+Hybrid\View\display( 'fruit', 'watermelon' )
 ```
 
-Pretty simple, right?  Let's say that you wanted to search for multiple slugs and to render the first view template that was found.
+Pretty simple, right?  Let's say that you wanted to search for multiple slugs and to display the first view template that was found.
 
 ```php
-Hybrid\View\render( 'fruit', [ 'watermelon', 'sweet' ] )
+Hybrid\View\display( 'fruit', [ 'watermelon', 'sweet' ] )
 ```
 
 That would actually look for the `fruit/watermelon.php` template first.  If not found, it'd look for the `fruit/sweet.php` template.
@@ -64,7 +64,7 @@ Remember that `$data` parameter above?  If you're accustomed to `get_template_pa
 Building off our first example, let's pass some custom data to our `fruit/watermelon.php` template.
 
 ```php
-Hybrid\View\render( 'fruit', 'watermelon', [ 'type' => 'jubilee' ] )
+Hybrid\View\display( 'fruit', 'watermelon', [ 'type' => 'jubilee' ] )
 ```
 
 That will make the `$type` variable available within your template.  Here's what your `fruit/watermelon.php` file might look like:
