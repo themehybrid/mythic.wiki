@@ -10,10 +10,10 @@ The attributes feature is built from the `Hybrid\Attr\Attr` class if you want to
 
 ## Functions
 
-For theme development, you'll almost always use the `Hybrid\Attr\display()` or `Hybrid\Attr\fetch()` functions.
+For theme development, you'll almost always use the `Hybrid\Attr\display()` or `Hybrid\Attr\render()` functions.
 
 - `display()` directly prints a list of HTML attributes to the page.
-- `fetch()` returns a list of HTML attributes.
+- `render()` returns a list of HTML attributes.
 
 Both functions provide attributes in escaped format, so you can be assured they're safe for output.  They both accept the same parameters as well.
 

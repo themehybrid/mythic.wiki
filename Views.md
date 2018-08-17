@@ -21,7 +21,7 @@ $view = new Hybrid\View\View( $name, $slugs = [], \Hybrid\Tools\Collection $data
 There are three functions that you may want to use:
 
 * `display()` - Renders a view template output to the page.
-* `fetch()` - Returns the view template output as a string.
+* `render()` - Returns the view template output as a string.
 * `view()` - Returns a new view object (see `View` class above).
 
 All three of these functions accept the same parameters as the `View` class.  The only difference is that you can pass an array as the `$data` parameter instead of an instance of a `Collection` class.  
