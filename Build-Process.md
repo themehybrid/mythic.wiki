@@ -56,7 +56,7 @@ cd path/to/wp-content/themes/your-theme
 You need to switch your Composer files to production, rather than development.  This will remove files that you don't need in a production environment.
 
 ```bash
-composer install --no-dev
+composer update --prefer-dist --no-dev
 ```
 
 ### Step 2: Build theme
@@ -78,5 +78,5 @@ From this point, you can create a ZIP folder with the zipping utility on your co
 Note that you changed your Composer environment to production in Step 1. You'll likely want to switch it back to development at some point.  To do so, you simply run the following command:
 
 ```bash
-composer install
+composer update
 ```
