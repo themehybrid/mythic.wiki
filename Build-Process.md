@@ -8,6 +8,7 @@ The following is a list of commands you can run from the command line:
 
 ```bash
 # Builds the entire theme ready for packaging for output.
+# This command runs through the below `prod`, `i18n`, and `bundle` commands.
 npm run build
 
 # Processes all of your assets for a development environment.
@@ -22,7 +23,10 @@ npm run watch
 # Watches for changes to files and syncs with the browser using BrowserSync.
 npm run hot
 
-# Lint JavaScript and/or SCSS files.
+# Creates a bundled folder of your theme for distribution.
+npm run bundle
+
+# Lint JavaScript, SCSS, and PHP files.
 npm run lint
 npm run lint:php
 npm run lint:styles
@@ -47,7 +51,7 @@ Before beginning, make sure to navigate to your theme folder via the command lin
 cd path/to/wp-content/themes/your-theme
 ```
 
-### Step 1: Composer production
+### Step 1: Switch Composer to production
 
 You need to switch your Composer files to production, rather than development.  This will remove files that you don't need in a production environment.
 
@@ -57,20 +61,22 @@ composer install --no-dev
 
 ### Step 2: Build theme
 
-The build process first runs through handling translations (auto-adding textdomains and creating a POT file).  Then, it runs your theme through the production build process, which will make it ready for use.
+The build process is a combination of commands run in the following order:
+
+- `prod` - Creates the production-ready assets for your theme.
+- `i18n` - Adds textdomains and creates a POT file.
+- `bundle` - Creates a `/<theme-slug>` folder in your theme for distribution.
 
 ```bash
 npm run build
 ```
 
-### Step 3: Bundle
+From this point, you can create a ZIP folder with the zipping utility on your computer or simply upload the files to a site.
 
-The bundle process will create a new folder in your theme named `/theme-slug` with all the files needed for distributing your theme.  You may edit which files are bundled via the `webpack.mix.js` file.
+### Step 3: Switch Composer back to dev
 
-Run the following command to create your theme bundle:
+Note that you changed your Composer environment to production in Step 1. You'll likely want to switch it back to development at some point.  To do so, you simply run the following command:
 
 ```bash
-npm run bundle
+composer install
 ```
-
-From this point, you can create a ZIP folder with the zipping utility on your computer or simply upload the files to a site.
