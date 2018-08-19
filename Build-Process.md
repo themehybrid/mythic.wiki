@@ -36,3 +36,41 @@ npm run i18n:pot
 # Rename the theme, slugs, namespace and more.
 npm run rename
 ```
+
+## Preparing your theme for release
+
+Whether you're going to upload to a site via FTP or create a ZIP to for users to download, you'll want to have all the files you need neatly packaged for production.  Mythic has the tools for this, but you'll want to follow a specific order to get everything right.
+
+Before beginning, make sure to navigate to your theme folder via the command line to make sure you're in the right place.
+
+```bash
+cd path/to/wp-content/themes/your-theme
+```
+
+### Step 1: Composer production
+
+You need to switch your Composer files to production, rather than development.  This will remove files that you don't need in a production environment.
+
+```bash
+composer install --no-dev
+```
+
+### Step 2: Build theme
+
+The build process first runs through handling translations (auto-adding textdomains and creating a POT file).  Then, it runs your theme through the production build process, which will make it ready for use.
+
+```bash
+npm run build
+```
+
+### Step 3: Bundle
+
+The bundle process will create a new folder in your theme named `/theme-slug` with all the files needed for distributing your theme.  You may edit which files are bundled via the `webpack.mix.js` file.
+
+Run the following command to create your theme bundle:
+
+```bash
+npm run bundle
+```
+
+From this point, you can create a ZIP folder with the zipping utility on your computer or simply upload the files to a site.
