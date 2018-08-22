@@ -49,3 +49,8 @@ If you're running into issues with Browsersync on Linux, try increasing your ino
 ```
 echo fs.inotify.max_user_watches=524288 | sudo tee -a /etc/sysctl.conf && sudo sysctl -p
 ```
+
+Reference:
+
+- https://github.com/BrowserSync/browser-sync/issues/1408#issuecomment-356539476
+- https://github.com/BrowserSync/browser-sync/issues/224#issuecomment-98299425
