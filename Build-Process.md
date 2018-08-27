@@ -20,7 +20,12 @@ npm run prod
 # Watches for changes to any files and rebuilds for a development environment.
 npm run watch
 
-# Watches for changes to files and syncs with the browser using BrowserSync.
+# Watches for changes to any files and rebuilds for a development environment.
+# Also uses BrowserSync to auto-sync changes directly to the browser.
+npm run watch:sync
+
+# Hot Reloading refreshes the page when a JS component changes. It also maintains
+# the current state of the component.
 npm run hot
 
 # Creates a bundled folder of your theme for distribution.
