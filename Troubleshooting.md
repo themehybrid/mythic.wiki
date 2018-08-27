@@ -31,7 +31,7 @@ composer install
 ```bash
 rm -rf node_modules/
 
-composer install
+npm install
 ```
 
 **Windows command:**
@@ -39,7 +39,7 @@ composer install
 ```bash
 rmdir /S node_modules
 
-composer install
+npm install
 ```
 
 ## Browsersync issues on Linux
