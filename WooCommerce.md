@@ -73,7 +73,7 @@ add_filter( 'woocommerce_template_loader_files', function( $files ) {
 		path( 'index.php' )
 	];
 
-}, ~PHP_INT_MAX );
+}, PHP_INT_MAX );
 
 /**
  * Filters the path to the `woocommerce` template parts folder.  This filter
