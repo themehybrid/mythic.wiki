@@ -103,7 +103,7 @@ Now that you have your functions code in place, create a new template in `resour
 
 	</main>
 
-	<?php Hybrid\View\display( 'sidebar', 'primary', [ 'name' => 'primary' ] ) ?>
+	<?php Hybrid\View\display( 'sidebar', 'primary', [ 'sidebar' => 'primary' ] ) ?>
 
 </div>
 ```
