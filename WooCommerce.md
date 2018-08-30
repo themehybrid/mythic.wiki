@@ -4,7 +4,7 @@ I do want to note that there are a number of ways to do this.  The following is 
 
 ## Create a new functions file
 
-First, open `app/bootstrap-authoload.php` and add a new functions file to autoload in the file-autoloading section.  As shown in the code below, we've added `functions-woocommerce`.
+First, open `app/bootstrap-autoload.php` and add a new functions file to autoload in the file-autoloading section.  As shown in the code below, we've added `functions-woocommerce`.
 
 ```php
 # ------------------------------------------------------------------------------
