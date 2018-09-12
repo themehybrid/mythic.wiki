@@ -8,7 +8,7 @@ The following is a list of commands you can run from the command line:
 
 ```bash
 # Builds the entire theme ready for packaging for output.
-# This command runs through the below `prod`, `i18n`, and `bundle` commands.
+# This command runs through the below `prod`, `i18n`, and `export` commands.
 npm run build
 
 # Processes all of your assets for a development environment.
@@ -28,8 +28,8 @@ npm run watch:sync
 # the current state of the component.
 npm run hot
 
-# Creates a bundled folder of your theme for distribution.
-npm run bundle
+# Exports a copy of your theme for distribution.
+npm run export
 
 # Lint JavaScript, SCSS, and PHP files.
 npm run lint
@@ -70,7 +70,9 @@ The build process is a combination of commands run in the following order:
 
 - `prod` - Creates the production-ready assets for your theme.
 - `i18n` - Adds textdomains and creates a POT file.
-- `bundle` - Creates a `/<theme-slug>` folder in your theme for distribution.
+- `export` - Creates a `/<theme-slug>` folder in your theme for distribution.
+
+You can run those manually or simply run:
 
 ```bash
 npm run build
