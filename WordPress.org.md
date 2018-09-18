@@ -6,11 +6,12 @@ With that said, I had to make a couple of decisions that are not 100% compatible
 
 ## file_get_contents()
 
-Currently, WordPress.org doesn't allow the use of safe and legitimate uses of `file_get_contents()`.  It's no problem to work around.  This is used once in the `app/bootstrap-app.php` file for asset cache busting:
+Currently, WordPress.org doesn't allow for the safe and legitimate uses of `file_get_contents()`.  It's no problem to work around.  This is used once in the `app/Providers/AppServiceProvider.php` file for asset cache busting:
 
 ```php
-# Register the Laravel Mix manifest for cache-busting.
-$mythic->singleton( 'mythic/mix', function() {
+// Bind the Laravel Mix manifest for cache-busting.
+$this->app->singleton( 'mythic/mix', function() {
+
 	$file = get_theme_file_path( 'dist/mix-manifest.json' );
 
 	return file_exists( $file ) ? json_decode( file_get_contents( $file ), true ) : null;
@@ -20,8 +21,9 @@ $mythic->singleton( 'mythic/mix', function() {
 `file_get_contents()` is the appropriate PHP function to do the above job.  However, you'll need to change that code to something like the following:
 
 ```php
-# Register the Laravel Mix manifest for cache-busting.
-$mythic->singleton( 'mythic/mix', function() {
+// Bind the Laravel Mix manifest for cache-busting.
+$this->app->singleton( 'mythic/mix', function() {
+
 	$file = get_theme_file_path( 'dist/mix-manifest.json' );
 
 	$contents = file_exists( $file ) ? file( $file ) : false;
@@ -39,5 +41,7 @@ In order to change to using `wp_link_pages()`, you'll need to open `resources/vi
 ```html
 <?php wp_link_pages() ?>
 ```
+
+This may be an issue with comment pagination as well.
 
 Reference: https://developer.wordpress.org/reference/functions/wp_link_pages/
