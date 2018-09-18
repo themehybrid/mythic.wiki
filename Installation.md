@@ -23,12 +23,10 @@ cd path/to/wp-content/themes
 Then, create a new project with Composer.  Replace `theme-name` in the below with the folder name for your theme.  This will automatically clone the theme and install any dependencies you need.
 
 ```bash
-composer create-project justintadlock/mythic theme-name --stability=dev
+composer create-project justintadlock/mythic theme-name
 ```
 
-_Note the above `stability` flag is only necessary during the beta phase. Remove that on 1.0 release._
-
-Once the installation is complete, you should be presented with the following question:
+Once the installation is complete, you may be presented with the following question:
 
 ```bash
 Do you want to remove the existing VCS (.git, .svn..) history? [Y,n]?
