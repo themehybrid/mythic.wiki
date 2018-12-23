@@ -1,5 +1,38 @@
 Every now and again, you're going to run into issues with things.  The following is a list of issues that we've run across.
 
+## Browsersync reloading instead of injecting CSS
+
+If you run into this issue, you may need to alter the Browsersync code in `webpack.mix.js`.  Locate this section in the file:
+
+```js
+mix.browserSync( {
+	proxy : 'localhost',
+	files : [
+		'dist/**/*',
+		`${devPath}/views/**/*.php`,
+		'app/**/*.php',
+		'functions.php'
+	]
+} );
+```
+
+Change to the following:
+
+```js
+mix.browserSync( {
+	proxy : 'localhost',
+	files : [
+		'dist/**/*.css',
+		'dist/**/*.js',
+		`${devPath}/views/**/*.php`,
+		'app/**/*.php',
+		'functions.php'
+	]
+} );
+```
+
+You can further specify file types if needed.
+
 ## Composer or Node issues
 
 Every now and again, Composer or Node likes to throw us a curveball and not behave for some reason.  This can be from anything like simply not working right or leaving files behind.  Sometimes, the fix is to simply remove the files and restart.
