@@ -46,7 +46,7 @@ The root theme folder has several files, some of which shouldn't be edited.
 The `/app` folder is where your "app" lives.  This is the PHP code for your theme.  Generally speaking, you'll have 3 types of PHP files that live within this folder or its sub-folders:
 
 * `bootstrap-{$name}.php` - Holds code to bootstrap something in the theme.
-* `class-{$name}.php` - Holds a single PHP class.
+* `ClassName.php` - Holds a single PHP class.
 * `functions-{$name}.php` - Holds a group of related functions.
 
 ### /dist
